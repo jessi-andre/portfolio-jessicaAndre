@@ -1004,17 +1004,20 @@
       margin-right: 10px;
       color: rgba(242, 241, 239, 0.45);
     }
-    .footer-cookies {
+    .footer-cookies,
+    .footer-link {
       font-size: 0.78rem;
       color: rgba(242, 241, 239, 0.6);
       text-decoration: none;
     }
-    .footer-cookies::before {
+    .footer-cookies::before,
+    .footer-link::before {
       content: "·";
       margin-right: 10px;
       color: rgba(242, 241, 239, 0.45);
     }
-    .footer-cookies:hover {
+    .footer-cookies:hover,
+    .footer-link:hover {
       color: #F2F1EF;
       text-decoration: none;
     }
