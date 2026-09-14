@@ -435,6 +435,77 @@
     }
 
     /* ══════════════════════════════════════
+       SEO — sección breve, mismo lenguaje visual que "servicios":
+       header centrado + 3 bloques cortos con divisores finos, sin cards.
+    ══════════════════════════════════════ */
+    .seo-home {
+      padding: clamp(56px, 7vw, 88px) 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .seo-home-header {
+      max-width: 620px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+    .seo-home-header h2 {
+      font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+      font-weight: 500;
+      color: #F2F1EF;
+      margin: 12px 0 14px;
+      line-height: 1.3;
+    }
+    .seo-home-header p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: rgba(242, 241, 239, 0.6);
+      margin: 0;
+    }
+    .seo-home-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .seo-home-item {
+      padding: 28px 0 4px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .seo-home-item:last-child {
+      border-right: 0;
+    }
+    .seo-home-item h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #F2F1EF;
+      margin: 0 0 8px;
+    }
+    .seo-home-item p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: rgba(242, 241, 239, 0.6);
+      margin: 0;
+    }
+    .seo-home-cta {
+      text-align: center;
+      margin-top: 40px;
+    }
+    @media (max-width: 760px) {
+      .seo-home-grid {
+        grid-template-columns: 1fr;
+      }
+      .seo-home-item {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 24px 0;
+      }
+      .seo-home-item:last-child { border-bottom: 0; }
+    }
+
+    /* ══════════════════════════════════════
        PORTFOLIO — "Antes de creerme, mira lo que hice."
     ══════════════════════════════════════ */
     .portfolio {
