@@ -61,13 +61,9 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20260904bi">
-  <link rel="stylesheet" href="css/index.css?v=20260905n">
+  <link rel="stylesheet" href="css/index.css?v=20261225d">
 
   <style>
-    /* Misma estética oscura del resto del sitio (body.home ya trae
-       fondo #0b0b0b + tipografía Space Grotesk/Inter), acá solo lo
-       propio de esta página: intro + portfolio de 3 proyectos. */
-
     .contenido-hero {
       padding: clamp(56px, 8vw, 96px) 24px clamp(40px, 6vw, 64px);
       text-align: center;
@@ -92,98 +88,6 @@
       line-height: 1.6;
       color: rgba(242, 241, 239, 0.6);
       margin: 0;
-    }
-
-    /* ══ PROYECTOS ══ */
-    .proyectos {
-      padding: clamp(24px, 4vw, 40px) 24px clamp(72px, 9vw, 108px);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .proyectos-list {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-    .proyecto-row {
-      display: grid;
-      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
-      gap: clamp(32px, 5vw, 64px);
-      align-items: center;
-      padding: clamp(40px, 5vw, 56px) 0;
-    }
-    .proyecto-row + .proyecto-row {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .proyecto-info h3 {
-      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
-      font-weight: 500;
-      color: #F2F1EF;
-      margin: 0 0 12px;
-      line-height: 1.25;
-    }
-    .proyecto-info p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
-      line-height: 1.6;
-      color: rgba(242, 241, 239, 0.6);
-      margin: 0 0 18px;
-      max-width: 34ch;
-    }
-    .proyecto-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .proyecto-tags li {
-      font-family: var(--font-display, 'Inter', sans-serif);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: rgba(242, 241, 239, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 2px;
-      padding: 5px 10px;
-    }
-    .proyecto-ig {
-      display: block;
-      font-family: var(--font-display, 'Inter', sans-serif);
-      font-size: 0.78rem;
-      color: rgba(242, 241, 239, 0.6);
-      margin-top: 18px;
-    }
-    .proyecto-piezas {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .proyecto-piezas img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      display: block;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 2px;
-      transition: transform 0.4s ease;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .proyecto-piezas img:hover {
-        transform: translateY(-3px);
-      }
-    }
-    @media (max-width: 760px) {
-      .proyecto-row {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 32px 0;
-      }
-      .proyecto-piezas { order: -1; }
-      .proyecto-info p { max-width: 100%; }
-    }
-    @media (max-width: 420px) {
-      .proyecto-piezas { gap: 8px; }
     }
 
     /* ══ RESEÑAS: 2 en vez de 3, se recentran ══ */
@@ -256,82 +160,32 @@
       </div>
     </section>
 
-    <!-- ══ PROYECTOS ══ -->
-    <section class="proyectos" id="proyectos">
-      <div class="proyectos-list">
-
-        <article class="proyecto-row" id="apr" data-reveal>
-          <div class="proyecto-info">
-            <h3>APR Grupo Abogados</h3>
-            <p>Comunicación legal clara para transformar temas complejos en contenido entendible y útil.</p>
-            <ul class="proyecto-tags">
-              <li>Estrategia</li>
-              <li>Copy</li>
-              <li>Diseño</li>
-            </ul>
-            <span class="proyecto-ig">@aprgrupoabogados</span>
-          </div>
-          <div class="proyecto-piezas">
-            <img src="img/optimized/contenido/contenidoApr.webp" alt="Pieza de APR Grupo Abogados: &quot;Todos heredaron, pero no todos quieren hacer lo mismo con la casa&quot;, con foto de una firma de documentos" loading="lazy" width="700" height="940">
-            <img src="img/optimized/contenido/contenidoApr1.webp" alt="Pieza de APR Grupo Abogados: &quot;¿Tu herencia lleva meses trabada? Ojo con esto&quot;, con foto de manos firmando un documento" loading="lazy" width="700" height="940">
-            <img src="img/optimized/contenido/contenidoApr2.webp" alt="Pieza de APR Grupo Abogados: &quot;Murió sin testamento, ¿y ahora qué pasa con sus bienes?&quot;" loading="lazy" width="700" height="940">
-          </div>
+    <section class="colaboraciones" id="proyectos" aria-labelledby="titulo-colaboraciones">
+      <div class="colaboraciones-inner">
+        <h2 id="titulo-colaboraciones">Colaboraciones</h2>
+        <article class="colaboracion" id="apr">
+          <h3>APR Grupo Abogados</h3>
+          <span class="colaboracion-usuario">@aprgrupoabogados</span>
+          <p>Estrategia de contenido, copy y diseño.</p>
         </article>
-
-        <article class="proyecto-row" id="nicolas-kings" data-reveal>
-          <div class="proyecto-info">
-            <h3>Nicolás Kings</h3>
-            <p>Guiones de reels pensados para atraer leads y convertir ideas comerciales en contenido más directo.</p>
-            <ul class="proyecto-tags">
-              <li>Guiones</li>
-              <li>Grabación</li>
-              <li>Copy</li>
-            </ul>
-            <span class="proyecto-ig">@nicokingss</span>
-          </div>
-          <div class="proyecto-piezas">
-            <img src="img/optimized/contenido/contenidoNicolas.webp" alt="Pieza de contenido para Nicolás Kings" loading="lazy" width="700" height="1105">
-            <img src="img/optimized/contenido/contenidoNicolas1.webp" alt="Pieza de contenido para Nicolás Kings" loading="lazy" width="700" height="1098">
-            <img src="img/optimized/contenido/contenidoNicolas2.webp" alt="Pieza de contenido para Nicolás Kings" loading="lazy" width="700" height="1101">
-          </div>
+        <article class="colaboracion" id="nicolas-kings">
+          <h3>Nicolás Kings</h3>
+          <span class="colaboracion-usuario">@nicokingss</span>
+          <p>Guiones y grabación de reels.</p>
+          <span class="colaboracion-estado">Colaboración finalizada</span>
         </article>
-
-        <article class="proyecto-row" id="yoga-luz-dorada" data-reveal>
-          <div class="proyecto-info">
-            <h3>Yoga Luz Dorada</h3>
-            <p>Contenido pensado para construir comunidad, explicar sus prácticas y comunicar bienestar con más claridad.</p>
-            <ul class="proyecto-tags">
-              <li>Estrategia</li>
-              <li>Guiones</li>
-              <li>Diseño</li>
-            </ul>
-            <span class="proyecto-ig">@yogaluzdorada</span>
-          </div>
-          <div class="proyecto-piezas">
-            <img src="img/optimized/contenido/contenidoGraciela.webp" alt="Pieza de Yoga Luz Dorada: &quot;Creé el espacio que yo misma estaba buscando&quot;, salón de yoga con esteras en el piso" loading="lazy" width="700" height="940">
-            <img src="img/optimized/contenido/contenidoGraciela2.webp" alt="Pieza de Yoga Luz Dorada: Graciela presentándose a cámara" loading="lazy" width="700" height="940">
-            <img src="img/optimized/contenido/contenidoGraciela3.webp" alt="Pieza de Yoga Luz Dorada: tabla de horarios disponibles de clases de yoga y masajes" loading="lazy" width="700" height="940">
-          </div>
+        <article class="colaboracion" id="yoga-luz-dorada">
+          <h3>Yoga Luz Dorada</h3>
+          <span class="colaboracion-usuario">@yogaluzdorada</span>
+          <p>Estrategia, guiones y diseño.</p>
+          <span class="colaboracion-estado">Colaboración finalizada</span>
         </article>
-
-        <article class="proyecto-row" id="nhaisha" data-reveal>
-          <div class="proyecto-info">
-            <h3>Nhaisha</h3>
-            <p>Ideas, guiones y piezas para difundir meditaciones, encuentros y experiencias de bienestar.</p>
-            <ul class="proyecto-tags">
-              <li>Guiones</li>
-              <li>Grabación</li>
-              <li>Edición</li>
-            </ul>
-            <span class="proyecto-ig">@nhaisha_renacer</span>
-          </div>
-          <div class="proyecto-piezas">
-            <img src="img/optimized/contenido/contenidoNhaisha.webp" alt="Pieza de Nhaisha sobre Flores de Bach, esencias naturales para emociones y estados mentales" loading="lazy" width="700" height="940">
-            <img src="img/optimized/contenido/contenidoNhaisha1.webp" alt="Pieza de Nhaisha: apertura de inscripciones para encuentro grupal de Rebirthing" loading="lazy" width="700" height="940">
-            <img src="img/optimized/contenido/contenidoNhaisha2.webp" alt="Pieza de Nhaisha: &quot;Viaje con sonidos&quot;, convocatoria a sesión de sonoterapia" loading="lazy" width="700" height="940">
-          </div>
+        <article class="colaboracion" id="nhaisha">
+          <h3>Nhaisha</h3>
+          <span class="colaboracion-usuario">@nhaisha_renacer</span>
+          <p>Guiones, grabación y edición.</p>
+          <span class="colaboracion-estado">Colaboración finalizada</span>
         </article>
-
       </div>
     </section>
 
@@ -341,7 +195,7 @@
         <h2>Lo que dicen quienes ya trabajaron conmigo</h2>
       </div>
       <div class="resenas-grid">
-        <article class="resena-card" data-reveal>
+        <article class="resena-card is-active" data-reveal>
           <p class="resena-texto">"El contenido empezó a sentirse más claro, sensible y coherente con la experiencia que queremos transmitir en yoga, masajes y retiros."</p>
           <div class="resena-autor">
             <span class="resena-avatar"><img src="img/avatars/yoga-luz-dorada.jpg" alt="" loading="lazy" width="100" height="100"></span>
