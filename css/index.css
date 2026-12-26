@@ -56,8 +56,6 @@
       top: 0;
       z-index: 40;
       padding: 0;
-    }
-    .site-header:not(.nav-autohide) {
       position: sticky;
     }
     .header-inner {
@@ -71,7 +69,7 @@
       border: 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .brand {
+    body.home .brand {
       font-family: var(--font-display, 'Inter', sans-serif);
       font-size: 0.82rem;
       font-weight: 600;
@@ -83,7 +81,8 @@
       align-items: center;
       gap: 4px;
     }
-    .brand-accent {
+    body.home .brand-accent {
+      font-family: inherit;
       color: var(--color-violeta);
     }
     .main-nav {
@@ -167,32 +166,9 @@
       }
     }
 
-    /* Nav oculta al entrar; aparece con fade + leve desplazamiento al scrollear.
-       Se reutiliza el toggle existente de .is-scrolled (script.js) como disparador. */
-    .site-header.nav-autohide {
-      position: fixed;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-10px);
-      pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
-    }
-    .site-header.nav-autohide.is-scrolled {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .site-header.nav-autohide .header-inner {
-      background: #0b0b0b;
-    }
     @media (prefers-reduced-motion: reduce) {
-      .site-header.nav-autohide {
-        transition: none;
-      }
+      html { scroll-behavior: auto; }
+      .home-inicio .resena-pair { transition: none; }
     }
 
     /* ══════════════════════════════════════
@@ -258,27 +234,6 @@
       margin-top: 34px;
     }
 
-    /* Entrada al cargar: texto y foto aparecen con un fade + leve
-       desplazamiento, escalonados y pausados  */
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .hero-copy h1,
-    .hero-lead,
-    .hero-actions,
-    .hero-photo {
-      animation: heroFadeUp 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .hero-copy h1 { animation-delay: 0.1s; }
-    .hero-photo   { animation-delay: 0.3s; }
-    .hero-lead    { animation-delay: 0.5s; }
-    .hero-actions { animation-delay: 0.7s; }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-copy h1, .hero-lead, .hero-actions, .hero-photo {
-        animation: none;
-      }
-    }
     .hero-photo {
       position: relative;
       overflow: hidden;

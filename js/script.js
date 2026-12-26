@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Con reduced-motion, o sin soporte de IntersectionObserver, no se toca
   // el DOM: [data-reveal] nunca recibe la clase que lo oculta, así que el
   // contenido queda visible tal cual está escrito en el HTML.
-  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  if (document.body.classList.contains('home-inicio') || reduceMotion || !('IntersectionObserver' in window)) return;
 
   const run = () => {
     const targets = Array.from(document.querySelectorAll('[data-reveal]'));
@@ -712,11 +712,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 // ====================================================================
-// COOKIES — Google Analytics y HubSpot solo cargan si la persona acepta.
-// Cada página trae sus propios data-ga / data-hubspot-id en <body> para
-// indicar qué scripts corresponde ofrecer (no todas las páginas usan
-// los dos). El consentimiento se guarda en localStorage y se puede
-// revocar/reabrir desde el link "Cookies" del footer.
+// COOKIES — Analítica opcional. Las preferencias se reabren desde el pie.
 // ====================================================================
 (function () {
   const STORAGE_KEY = 'ff_cookie_consent'; // 'accepted' | 'rejected'
@@ -748,7 +744,30 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(script);
   };
 
+  const loadClarity = () => {
+    if (window.clarity) return;
+    window.clarity = function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.clarity.ms/tag/yi7ynirenp';
+    document.head.appendChild(script);
+  };
+
+  const revokeAnalytics = () => {
+    if (!window.clarity) return;
+    // ConsentV2 puede continuar sin cookies. Recargar descarga los scripts activos.
+    try {
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+    } finally {
+      window.location.reload();
+    }
+  };
+
   const loadAnalytics = () => {
+    loadClarity();
     loadGoogleAnalytics();
     loadHubSpot();
   };
@@ -777,7 +796,7 @@ document.addEventListener('DOMContentLoaded', () => {
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Aviso de cookies');
     banner.innerHTML =
-      '<p>Uso cookies de análisis (Google Analytics, HubSpot) para entender cómo se usa el sitio. Podés aceptarlas o rechazarlas.</p>' +
+      '<p>Uso cookies de análisis (Google Analytics, HubSpot y Microsoft Clarity) para entender cómo se usa el sitio. Podés aceptarlas o rechazarlas.</p>' +
       '<div class="cookie-banner-actions">' +
         '<button type="button" class="cookie-btn cookie-btn--reject">Rechazar</button>' +
         '<button type="button" class="cookie-btn cookie-btn--accept">Aceptar</button>' +
@@ -793,8 +812,18 @@ document.addEventListener('DOMContentLoaded', () => {
     banner.querySelector('.cookie-btn--reject').addEventListener('click', () => {
       setConsent('rejected');
       hideBanner();
+      revokeAnalytics();
     });
   };
+
+  window.addEventListener('storage', (event) => {
+    if ((event.key === STORAGE_KEY || event.key === null) && getConsent() !== 'accepted') {
+      revokeAnalytics();
+    }
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && getConsent() !== 'accepted') revokeAnalytics();
+  });
 
   const consent = getConsent();
   if (consent === 'accepted') {
