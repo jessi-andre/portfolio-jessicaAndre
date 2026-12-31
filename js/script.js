@@ -253,31 +253,50 @@ document.querySelectorAll('.tab-list').forEach((tabList) => {
 });
 
 // MEDICIÓN DE CONVERSIONES Y NAVEGACIÓN CLAVE
-document.addEventListener('DOMContentLoaded', () => {
-  const trackEvent = (eventName, params = {}) => {
-    if (typeof window.gtag !== 'function') return;
-    window.gtag('event', eventName, params);
-  };
+const STORAGE_KEY = 'ff_cookie_consent';
+const getConsent = () => {
+  try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
+};
 
-  document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+// Evitar consultas, fragmentos y rutas arbitrarias de la 404.
+const pageLocation = document.querySelector('link[rel="canonical"]').href;
+const trackEvent = (name, params) => {
+  if (getConsent() !== 'accepted' || typeof window.gtag !== 'function') return;
+  try {
+    window.gtag('event', name, params);
+  } catch {
+    // Una falla de medición no debe interrumpir la reserva ni el formulario.
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('a[data-cta-location]').forEach((link) => {
     link.addEventListener('click', () => {
-      trackEvent('click_whatsapp', { event_category: 'conversion', link_url: link.href });
+      trackEvent('click_agendar', {
+        source_page: new URL(pageLocation).pathname,
+        button_location: link.dataset.ctaLocation
+      });
     });
   });
 
-  document.querySelectorAll('.portfolio-card[href]').forEach((link) => {
+  document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackEvent('click_whatsapp', { event_category: 'conversion' });
+    });
+  });
+
+  document.querySelectorAll('.portfolio-card a[href]').forEach((link) => {
     link.addEventListener('click', () => {
       trackEvent('click_proyecto', {
         event_category: 'engagement',
-        project_name: link.querySelector('h3')?.textContent?.trim() || link.href,
-        link_url: link.href
+        project_name: link.closest('.portfolio-card').querySelector('h3')?.textContent.trim()
       });
     });
   });
 
   document.querySelectorAll('a[href*="instagram.com"]').forEach((link) => {
     link.addEventListener('click', () => {
-      trackEvent('click_instagram', { event_category: 'engagement', link_url: link.href });
+      trackEvent('click_instagram', { event_category: 'engagement' });
     });
   });
 
@@ -493,12 +512,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const payload = {
       fields,
       context: {
-        pageUri: window.location.href,
+        pageUri: pageLocation,
         pageName: document.title
       }
     };
 
-    const hutk = getCookieValue('hubspotutk');
+    const hutk = getConsent() === 'accepted' && getCookieValue('hubspotutk');
     if (hutk) {
       payload.context.hutk = hutk;
     }
@@ -524,9 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const formData = new FormData(form);
     submitBtn.textContent = 'Enviando…';
     submitBtn.disabled = true;
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'submit_contacto', { event_category: 'conversion' });
-    }
+    trackEvent('submit_contacto', { event_category: 'interaction' });
 
     try {
       const res = await fetch(form.action, {
@@ -536,9 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       if (res.ok) {
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'formulario_enviado', { event_category: 'conversion' });
-        }
+        trackEvent('formulario_enviado', { event_category: 'conversion' });
         submitToHubSpot(formData).catch((error) => {
           console.error('HubSpot form submission failed:', error);
         });
@@ -563,18 +578,14 @@ document.addEventListener('DOMContentLoaded', () => {
           : '<div class="form-success"><p>¡Mensaje enviado! 🙌</p><small>Te escribo a la brevedad. Mientras tanto, puedes escribirme por WhatsApp si necesitas respuesta urgente.</small></div>';
         form.querySelector('.form-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'formulario_error', { event_category: 'conversion' });
-        }
+        trackEvent('formulario_error', { event_category: 'interaction' });
         form.dataset.submitting = 'false';
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
         alert('Hubo un error al enviar. Intenta de nuevo o escríbeme por WhatsApp.');
       }
     } catch {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'formulario_error_conexion', { event_category: 'conversion' });
-      }
+      trackEvent('formulario_error_conexion', { event_category: 'interaction' });
       form.dataset.submitting = 'false';
       submitBtn.textContent = originalText;
       submitBtn.disabled = false;
@@ -715,7 +726,6 @@ document.addEventListener('DOMContentLoaded', () => {
 // COOKIES — Analítica opcional. Las preferencias se reabren desde el pie.
 // ====================================================================
 (function () {
-  const STORAGE_KEY = 'ff_cookie_consent'; // 'accepted' | 'rejected'
   const GA_ID = document.body.dataset.ga;
   const HUBSPOT_ID = document.body.dataset.hubspot;
 
@@ -729,7 +739,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', GA_ID);
+    window.gtag('config', GA_ID, {
+      page_location: pageLocation,
+      page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
   };
 
   const loadHubSpot = () => {
@@ -757,24 +772,24 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const revokeAnalytics = () => {
-    if (!window.clarity) return;
+    if (!window.__gaLoaded && !window.__hsLoaded && !window.clarity) return;
+    window['ga-disable-' + GA_ID] = true;
     // ConsentV2 puede continuar sin cookies. Recargar descarga los scripts activos.
     try {
-      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      window.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      window.clarity?.('stop');
     } finally {
       window.location.reload();
     }
   };
 
   const loadAnalytics = () => {
+    if (getConsent() !== 'accepted') return;
     loadClarity();
     loadGoogleAnalytics();
     loadHubSpot();
   };
 
-  const getConsent = () => {
-    try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
-  };
   const setConsent = (value) => {
     try { window.localStorage.setItem(STORAGE_KEY, value); } catch (e) { /* modo privado, etc. */ }
   };
@@ -802,7 +817,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '<button type="button" class="cookie-btn cookie-btn--accept">Aceptar</button>' +
       '</div>';
     document.body.appendChild(banner);
-    requestAnimationFrame(() => banner.classList.add('is-visible'));
+    requestAnimationFrame(() => banner?.classList.add('is-visible'));
 
     banner.querySelector('.cookie-btn--accept').addEventListener('click', () => {
       setConsent('accepted');

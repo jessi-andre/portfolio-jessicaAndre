@@ -355,7 +355,7 @@
       </div>
 
       <div class="reserva-grid">
-        <div class="reserva-form-section" id="reservaFormSection" hidden>
+        <div class="reserva-form-section" id="reservaFormSection" data-clarity-mask="true" hidden>
           <form class="reserva-form contact-form" id="reservaForm" action="https://formspree.io/f/xkgbwywv" method="POST">
           <fieldset class="reserva-fieldset">
             <legend>¿Qué necesitás?</legend>
@@ -422,7 +422,7 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=20261225a"></script>
+  <script src="js/script.js?v=20261231a"></script>
 
   <!-- El envío del formulario lo maneja el handler compartido de .contact-form en js/script.js
        (Formspree + HubSpot + eventos de conversión). Acá solo resolvemos el widget de Cal.com. -->
@@ -482,6 +482,18 @@
         setTimeout(function () {
           formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 350);
+      }
+    });
+
+    // Cal.com puede crear reservas pendientes. Solo medir las aceptadas.
+    let bookingConfirmed = false;
+    Cal('on', {
+      action: 'bookingSuccessfulV2',
+      callback: function (event) {
+        const status = event?.detail?.data?.status;
+        if (bookingConfirmed || status?.toUpperCase() !== 'ACCEPTED') return;
+        bookingConfirmed = true;
+        trackEvent('booking_confirmed', { event_category: 'conversion' });
       }
     });
 
