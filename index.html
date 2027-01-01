@@ -103,6 +103,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20260904bi">
   <link rel="stylesheet" href="css/index.css?v=20261225e">
+  <style>
+    .hero-copy .call-note {
+      margin: 10px 0 0;
+      font: 0.9rem/1.5 'Inter', sans-serif;
+      color: rgba(242, 241, 239, 0.62);
+    }
+    .servicio-item .service-link {
+      align-self: flex-start;
+      margin-top: auto;
+      padding-top: 18px;
+      font: 500 0.95rem/1.5 'Inter', sans-serif;
+      color: #F2F1EF;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .cta-final .hero-lead {
+      max-width: 54ch;
+      margin: 0 auto 32px;
+      text-wrap: balance;
+    }
+  </style>
 </head>
 
 <body class="home home-inicio" data-ga="G-3SGTNT1XM7" data-hubspot="51900546">
@@ -128,13 +149,14 @@
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <h1>Diseño <span class="hero-highlight">webs</span> para que tus clientes te encuentren y te contacten</h1>
+          <h1>Diseño y desarrollo <span class="hero-highlight">web</span> para negocios de servicios</h1>
           <p class="hero-lead">
-            Diseño y desarrollo sitios claros, rápidos y fáciles de usar, con una base SEO pensada para que tu negocio crezca
+            Organizo la información de tu negocio, diseño y desarrollo tu web para que tus clientes encuentren lo que necesitan y sepan cómo contactarte. Una vez publicada, podemos medir qué funciona y qué mejorar.
           </p>
           <div class="hero-actions">
-            <a href="reserva.html" data-cta-location="hero" class="btn btn-primary">Agendar una llamada</a>
+            <a href="reserva.html" data-cta-location="hero" class="btn btn-primary" aria-describedby="call-note">Hablemos de tu proyecto</a>
           </div>
+          <p class="call-note" id="call-note">Agendá una llamada de 20 minutos.</p>
         </div>
         <div class="hero-photo">
           <img src="img/optimized/jess-photo-perfil.webp" alt="Jess André, fundadora de Forma &amp; Fondo" loading="eager" fetchpriority="high" width="1400" height="1866">
@@ -145,23 +167,24 @@
     <!-- ══ SERVICIOS ══ -->
     <section class="servicios" id="servicios">
       <div class="servicios-header">
-        <h2>Diseño web y SEO</h2>
+        <h2>¿En qué puedo ayudarte?</h2>
       </div>
 
       <div class="servicios-grid">
         <div class="servicio-item servicio-item--web" data-reveal>
-          <h3>Webs &amp; Landing Pages</h3>
+          <h3>Diseño web y landing&nbsp;pages</h3>
           <p>
-            Organizo tus servicios en una web que explica qué ofrecés y cómo contactarte desde el celular o la computadora.
+            Si necesitás una web para presentar tus servicios, recibir consultas o gestionar reservas, te ayudo a organizar la información y convertirla en un sitio fácil de usar desde cualquier dispositivo.
           </p>
+          <a class="service-link" href="webs.html">Ver opciones de diseño web</a>
         </div>
 
         <div class="servicio-item servicio-item--seo" data-reveal>
           <h3>SEO</h3>
           <p>
-            Optimización técnica y de contenido para que tu web pueda
-            encontrarse en Google y crecer con una base sólida.
+            Si ya tenés una web, reviso cómo aparece en Google, qué buscan tus potenciales clientes y qué podemos mejorar para que te encuentren.
           </p>
+          <a class="service-link" href="seo.html">Conocer el servicio de SEO</a>
         </div>
       </div>
     </section>
@@ -170,25 +193,24 @@
     <section class="seo-home" id="seo">
       <div class="seo-home-header">
         <span class="eyebrow">SEO</span>
-        <h2>Tu web puede verse bien y aun así no aparecer en Google.</h2>
+        <h2>¿Tu web aparece cuando alguien busca tus servicios?</h2>
         <p>
-          Reviso qué está pasando, qué búsquedas ya están generando impresiones
-          y qué cambios pueden mejorar la visibilidad.
+          Tener una web publicada es el primer paso. También es importante entender cómo llegan las personas, qué páginas encuentran y qué oportunidades estamos dejando pasar.
         </p>
       </div>
 
       <div class="seo-home-grid">
         <div class="seo-home-item" data-reveal>
           <h3>Diagnóstico</h3>
-          <p>Search Console, indexación, estructura y oportunidades.</p>
+          <p>Reviso la indexación, las búsquedas y el estado técnico de tu web.</p>
         </div>
         <div class="seo-home-item" data-reveal>
           <h3>Optimización</h3>
-          <p>Titles, contenido, enlazado interno y páginas clave.</p>
+          <p>Trabajo sobre el contenido, la estructura y los enlaces internos.</p>
         </div>
         <div class="seo-home-item" data-reveal>
           <h3>Seguimiento</h3>
-          <p>Medición mensual y prioridades según datos reales.</p>
+          <p>Analizo los datos para decidir qué conviene mejorar.</p>
         </div>
       </div>
 
@@ -201,7 +223,7 @@
     <span id="trabajo" class="anchor-target"></span>
     <section class="portfolio">
       <div class="portfolio-header">
-        <h2>Antes de creerme, mirá lo que hice.</h2>
+        <h2>Proyectos en los que trabajé</h2>
       </div>
 
       <div class="portfolio-group">
@@ -213,7 +235,7 @@
             </div>
             <div class="portfolio-caption">
               <h3>La Aldea · Casa de campo</h3>
-              <p>Diseño y desarrollo de una web para un alojamiento familiar en Entre Ríos. Organicé las tres modalidades de estadía, sus horarios y servicios para facilitar la consulta de fechas desde el celular.</p>
+              <p>Un alojamiento familiar en Entre Ríos que necesitaba mostrar sus tres opciones de estadía. Organicé los horarios, servicios y consultas de disponibilidad para que las familias puedan elegir desde el celular.</p>
             </div>
             <span class="project-tags">Diseño web · Desarrollo · UX</span>
             <a class="btn btn-dark" href="https://laaldea-three.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver sitio web de La Aldea · Casa de campo (nueva pestaña)">Ver sitio web</a>
@@ -225,7 +247,7 @@
             </div>
             <div class="portfolio-caption">
               <h3>APR Grupo Abogados</h3>
-              <p>Diseño y desarrollo web para un estudio jurídico de Santiago de Chile. El sitio presenta sus servicios en herencias y partición de bienes y permite consultar por WhatsApp o formulario.</p>
+              <p>Un estudio jurídico de Santiago de Chile. Desarrollé su web, organicé la información de sus servicios y conecté herramientas de medición para entender cómo llegan las consultas.</p>
             </div>
             <span class="project-tags">Diseño web · Desarrollo</span>
             <a class="btn btn-dark" href="https://aprgrupoabogados.cl/" target="_blank" rel="noopener noreferrer" aria-label="Ver sitio web de APR Grupo Abogados (nueva pestaña)">Ver sitio web</a>
@@ -291,7 +313,7 @@
     <!-- ══ RESEÑAS ══ -->
     <section class="resenas">
       <div class="resenas-header">
-        <h2>No lo digo yo.</h2>
+        <h2>La experiencia de quienes trabajaron conmigo</h2>
       </div>
       <div class="resenas-grid">
         <div class="resena-pair is-active">
@@ -348,7 +370,7 @@
     <section class="faq-home">
       <div class="faq-home-grid">
         <div class="faq-home-aside">
-          <h2>Antes de agendar, capaz querés saber esto.</h2>
+          <h2>Lo que necesitás saber antes de empezar</h2>
           <p>¿Tenés otra pregunta?<br>Dejala por acá <span class="faq-arrow" aria-hidden="true">↓</span></p>
           <a href="https://wa.me/56978941879?text=Hola%20Jessi!%20Tengo%20una%20pregunta%20antes%20de%20agendar." class="btn btn-dark" target="_blank" rel="noopener noreferrer">Contacto</a>
         </div>
@@ -360,7 +382,7 @@
               <span class="faq-row-q">¿Cuánto cuesta una web?</span>
               <span class="faq-row-icon" aria-hidden="true">+</span>
             </summary>
-            <p class="faq-row-a">Cada proyecto se cotiza según lo que necesite. No trabajo con paquetes cerrados porque no todas las webs tienen el mismo alcance.</p>
+            <p class="faq-row-a">Cotizo cada proyecto según lo que necesitás. No trabajo con paquetes cerrados.</p>
           </details>
 
           <details class="faq-row">
@@ -369,7 +391,7 @@
               <span class="faq-row-q">¿Cuánto demora un proyecto web?</span>
               <span class="faq-row-icon" aria-hidden="true">+</span>
             </summary>
-            <p class="faq-row-a">Depende del alcance, pero antes de empezar definimos tiempos y entregas para que sepas qué esperar.</p>
+            <p class="faq-row-a">Depende del alcance del proyecto. Antes de empezar, definimos juntos los plazos y las entregas.</p>
           </details>
 
           <details class="faq-row">
@@ -378,7 +400,7 @@
               <span class="faq-row-q">¿El SEO está incluido en la web?</span>
               <span class="faq-row-icon" aria-hidden="true">+</span>
             </summary>
-            <p class="faq-row-a">Todas las webs parten con una base técnica bien armada. Si necesitás trabajar posicionamiento de forma más profunda, también podés contratar SEO como servicio.</p>
+            <p class="faq-row-a">Incluyo una base técnica de SEO en todas las webs que desarrollo. Si necesitás un trabajo más profundo, podés contratar el servicio de SEO por separado.</p>
           </details>
 
           <details class="faq-row">
@@ -387,16 +409,16 @@
               <span class="faq-row-q">¿Puedo contratar solamente una landing page?</span>
               <span class="faq-row-icon" aria-hidden="true">+</span>
             </summary>
-            <p class="faq-row-a">Sí. No necesitás una web enorme si tu objetivo se resuelve mejor con una landing clara y enfocada.</p>
+            <p class="faq-row-a">Sí. Si una sola página alcanza para lo que necesitás, podemos trabajar en una landing page.</p>
           </details>
 
           <details class="faq-row">
             <summary>
               <span class="faq-row-num">05</span>
-              <span class="faq-row-q">¿Trabajás sólo con clientes de Chile?</span>
+              <span class="faq-row-q">¿Trabajás solo con clientes de Chile?</span>
               <span class="faq-row-icon" aria-hidden="true">+</span>
             </summary>
-            <p class="faq-row-a">No. Trabajo de forma remota con proyectos de Latinoamérica y España.</p>
+            <p class="faq-row-a">No. Trabajo a distancia con clientes de Latinoamérica y España.</p>
           </details>
 
           <details class="faq-row">
@@ -405,7 +427,7 @@
               <span class="faq-row-q">¿También trabajás con agencias o equipos?</span>
               <span class="faq-row-icon" aria-hidden="true">+</span>
             </summary>
-            <p class="faq-row-a">Sí. Puedo sumarme como apoyo en diseño y desarrollo web o SEO según lo que necesite el proyecto.</p>
+            <p class="faq-row-a">Sí. Puedo sumarme a tu equipo para colaborar en diseño y desarrollo web o en SEO.</p>
           </details>
         </div>
       </div>
@@ -413,7 +435,8 @@
 
     <!-- ══ CTA FINAL ══ -->
     <section class="cta-final" id="contacto">
-      <h2>Ya viste lo que hago.<br>Ahora hablemos de tu proyecto.</h2>
+      <h2>Contame qué necesitás para tu negocio</h2>
+      <p class="hero-lead">Podemos revisar juntos qué tipo de web tiene sentido para tu proyecto y por dónde conviene empezar.</p>
       <a href="reserva.html" data-cta-location="cierre" class="btn btn-primary">Agendar una llamada</a>
     </section>
 
